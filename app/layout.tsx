@@ -24,18 +24,30 @@ export const metadata: Metadata = {
     "Zubair Mobile Shop",
   ],
   openGraph: {
-    title: "Zubair Mobile Shop | Buy, Sell & Repair Phones",
+    title: "Zubair Mobile Shop | Buy, Sell & Repair Smartphones",
     description:
-      "Buy smartphones, sell your used phone, and get professional mobile repair services.",
+      "Interactive 3D smartphone showcase, certified pre-owned phones, trade-in calculator, and 30-minute expert repair booking.",
+    url: "https://mobile-shop-xki7-czhmury2i-zubairanwar499-3979s-projects.vercel.app",
     type: "website",
     locale: "en_PK",
     siteName: "Zubair Mobile Shop",
+    images: [
+      {
+        url: "https://mobile-shop-xki7-czhmury2i-zubairanwar499-3979s-projects.vercel.app/images/sequence-3/frame_0180.jpg",
+        width: 1280,
+        height: 720,
+        alt: "Zubair Mobile Shop Showcase",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zubair Mobile Shop | Buy, Sell & Repair Phones",
+    title: "Zubair Mobile Shop | Buy, Sell & Repair Smartphones",
     description:
-      "Buy smartphones, sell your used phone, and get professional mobile repair services.",
+      "Interactive 3D smartphone showcase, certified pre-owned phones, trade-in calculator, and 30-minute expert repair booking.",
+    images: [
+      "https://mobile-shop-xki7-czhmury2i-zubairanwar499-3979s-projects.vercel.app/images/sequence-3/frame_0180.jpg",
+    ],
   },
   robots: {
     index: true,

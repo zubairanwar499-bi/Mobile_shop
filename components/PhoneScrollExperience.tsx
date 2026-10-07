@@ -197,10 +197,10 @@ export default function PhoneScrollExperience() {
       let scale: number;
       let centerY: number;
       if (isPortrait) {
-        // Mobile portrait: scale active phone subject (~760px) to occupy 96% of mobile width!
-        // and vertically fit within ~46% of height without any cropping
-        scale = Math.min((cw * 0.96) / 760, (ch * 0.46) / ih);
-        centerY = ch * 0.50 + parallaxY;
+        // Mobile portrait: scale active phone subject (~720px) to occupy 94% of mobile width!
+        // and vertically fit within ~54% of height with perfect breathing room
+        scale = Math.min((cw * 0.94) / 720, (ch * 0.54) / ih);
+        centerY = ch * 0.48 + parallaxY;
       } else {
         // Desktop landscape:
         scale = Math.min((cw * 0.94) / iw, (ch * 0.80) / ih);
@@ -527,7 +527,7 @@ export default function PhoneScrollExperience() {
       className={`relative select-none transition-colors duration-500 ${
         theme === "light" ? "bg-[#f8fafc] text-slate-900" : "bg-[#050505] text-white"
       }`}
-      style={{ height: isMobile ? "260vh" : "750vh" }}
+      style={{ height: isMobile ? "300vh" : "750vh" }}
       aria-label="3D Phone Scroll Experience"
     >
       {/* Sticky Hero Viewport (100vh) */}
@@ -595,33 +595,26 @@ export default function PhoneScrollExperience() {
           </div>
         )}
 
-        {/* Mobile-Only Top Header (Hidden on Desktop) */}
+        {/* Mobile-Only Top Header Badge */}
         <motion.div
-          className="md:hidden absolute inset-x-0 top-18 sm:top-24 z-20 flex flex-col items-center justify-center px-4 text-center pointer-events-none"
+          className="md:hidden absolute inset-x-0 top-20 z-20 flex flex-col items-center justify-center px-4 text-center pointer-events-none"
           animate={{
             opacity: activeStoryIdx === 0 ? 1 : 0,
-            y: activeStoryIdx === 0 ? 0 : -20,
+            y: activeStoryIdx === 0 ? 0 : -16,
           }}
           transition={{ duration: 0.4 }}
         >
-          <div className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[10px] sm:text-xs font-mono uppercase tracking-[0.2em] font-bold mb-1.5 border ${
+          <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-[0.2em] font-extrabold border backdrop-blur-md shadow-sm ${
             theme === "light"
-              ? "bg-cyan-50 text-cyan-700 border-cyan-200 shadow-sm"
-              : "bg-cyan-400/10 text-cyan-400 border-cyan-400/25"
+              ? "bg-white/95 text-cyan-800 border-cyan-200"
+              : "bg-black/60 text-cyan-400 border-cyan-400/25"
           }`}>
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-            <span>ZUBAIR MOBILE SHOP</span>
+            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+            <span>⚡ ZUBAIR MOBILE SHOP</span>
           </div>
-          <h1 className={`text-lg sm:text-3xl font-black tracking-tight leading-tight max-w-xl ${
-            theme === "light"
-              ? "text-slate-900 drop-shadow-sm"
-              : "text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)]"
-          }`}>
-            Next-Gen Smartphone Store &amp; Precision Repair
-          </h1>
         </motion.div>
 
-        {/* Interactive Cursor / Touch Motion Indicator (Top Right) */}
+        {/* Interactive Cursor / Touch Motion Indicator (Top Right - Desktop) */}
         <div className={`absolute top-20 sm:top-24 right-4 sm:right-8 hidden md:flex items-center gap-2 text-[10px] font-mono tracking-widest uppercase z-20 pointer-events-none px-3 py-1 rounded-full border backdrop-blur-sm ${
           theme === "light"
             ? "bg-white/90 text-slate-700 border-slate-200 shadow-sm"
@@ -633,7 +626,7 @@ export default function PhoneScrollExperience() {
 
         {/* Initial Hero Action Overlay (Visible at 0–15% scroll, smoothly dissolves on scroll) */}
         <motion.div
-          className="absolute inset-x-0 bottom-8 sm:bottom-16 z-20 flex flex-col items-center justify-center px-4 pointer-events-none"
+          className="absolute inset-x-0 bottom-6 sm:bottom-16 z-20 flex flex-col items-center justify-center px-4 pointer-events-none"
           animate={{
             opacity: activeStoryIdx === 0 ? 1 : 0,
             y: activeStoryIdx === 0 ? 0 : 25,
@@ -641,73 +634,65 @@ export default function PhoneScrollExperience() {
           }}
           transition={{ duration: 0.4 }}
         >
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-center mb-4 sm:mb-5 w-full sm:w-auto max-w-xs sm:max-w-none justify-center">
+          {/* Action buttons: Side-by-side on mobile, spacious on desktop */}
+          <div className="flex flex-row gap-2.5 sm:gap-4 items-center mb-3 sm:mb-5 w-full max-w-[340px] sm:max-w-none justify-center">
             <button
               onClick={() => scrollTo("#booking")}
-              className="group flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 sm:px-8 sm:py-4 bg-cyan-400 hover:bg-cyan-300 text-black font-bold rounded-full transition-all duration-300 hover:shadow-[0_0_35px_rgba(34,211,238,0.6)] text-sm sm:text-base cursor-pointer pointer-events-auto"
+              className="flex-1 sm:flex-initial group flex items-center justify-center gap-1.5 sm:gap-2 px-4 py-3 sm:px-8 sm:py-4 bg-cyan-400 hover:bg-cyan-300 text-black font-bold rounded-2xl sm:rounded-full transition-all duration-300 shadow-[0_0_25px_rgba(34,211,238,0.4)] text-xs sm:text-base cursor-pointer pointer-events-auto"
             >
-              <Wrench className="w-4 h-4" />
-              <span>Book a Repair</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <Wrench className="w-4 h-4 flex-shrink-0" />
+              <span>Book Repair</span>
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 hidden sm:inline-block group-hover:translate-x-1 transition-transform" />
             </button>
             <button
               onClick={() => scrollTo("#shop")}
-              className="flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 sm:px-8 sm:py-4 border border-white/20 hover:border-white/50 text-white font-semibold rounded-full transition-all duration-300 hover:bg-white/10 text-sm sm:text-base backdrop-blur-sm cursor-pointer pointer-events-auto"
+              className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 px-4 py-3 sm:px-8 sm:py-4 border border-white/20 hover:border-white/50 text-white font-semibold rounded-2xl sm:rounded-full transition-all duration-300 hover:bg-white/10 text-xs sm:text-base backdrop-blur-md bg-black/60 cursor-pointer pointer-events-auto"
             >
-              <ShoppingBag className="w-4 h-4" />
+              <ShoppingBag className="w-4 h-4 flex-shrink-0" />
               <span>Shop Phones</span>
             </button>
           </div>
 
-          <div className="flex items-center gap-2 text-[10px] sm:text-xs uppercase tracking-[0.25em] text-[#A1A1AA] font-mono">
+          <div className="flex items-center gap-1.5 text-[10px] sm:text-xs uppercase tracking-[0.25em] text-[#A1A1AA] font-mono">
             <motion.span
-              animate={{ y: [0, 5, 0] }}
+              animate={{ y: [0, 4, 0] }}
               transition={{ duration: 1.6, repeat: Infinity }}
             >
-              <ChevronDown className="w-4 h-4 text-cyan-400" />
+              <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-400" />
             </motion.span>
-            <span>SCROLL OR MOVE CURSOR TO ROTATE 3D</span>
-          </div>
-
-          {/* Smart Mobile Value-Props Strip (Mobile only) */}
-          <div className="md:hidden flex items-center justify-center gap-2 sm:gap-5 mt-2 sm:mt-3 text-[9px] sm:text-xs font-semibold text-[#A1A1AA] flex-wrap">
-            <span className="flex items-center gap-1 text-cyan-400">⚡ 30-Min Fast Repair</span>
-            <span>•</span>
-            <span className="flex items-center gap-1">🛡️ 90-Day Warranty</span>
-            <span>•</span>
-            <span className="flex items-center gap-1 text-emerald-400">📦 Free Delivery</span>
+            <span>SCROLL TO EXPLORE 3D</span>
           </div>
         </motion.div>
 
         {/* Scroll Story Text Overlays (Appears on scroll > 15%) */}
         {activeStoryIdx > 0 && (
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20 px-6">
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20 px-4 sm:px-6">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeStory.id}
                 initial={{
                   opacity: 0,
-                  y: 30,
-                  filter: "blur(12px)",
-                  scale: 0.95,
+                  y: 24,
+                  filter: "blur(10px)",
+                  scale: 0.96,
                 }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)", scale: 1 }}
                 exit={{
                   opacity: 0,
-                  y: -30,
-                  filter: "blur(12px)",
-                  scale: 1.05,
+                  y: -24,
+                  filter: "blur(10px)",
+                  scale: 1.04,
                 }}
-                transition={{ duration: 0.45, ease: "easeOut" }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
                 className="text-center max-w-4xl"
               >
-                <span className="inline-block text-[10px] sm:text-xs uppercase tracking-[0.3em] text-cyan-400 font-mono mb-2 sm:mb-3 bg-black/80 px-3.5 py-1.5 rounded-full border border-cyan-400/30 backdrop-blur-md text-white-force">
+                <span className="inline-block text-[9px] sm:text-xs uppercase tracking-[0.25em] text-cyan-400 font-mono mb-2 sm:mb-3 bg-black/80 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full border border-cyan-400/30 backdrop-blur-md text-white-force font-bold">
                   {activeStory.tag}
                 </span>
-                <h2 className="text-3xl sm:text-5xl md:text-7xl font-black tracking-tight text-white-force drop-shadow-[0_15px_40px_rgba(0,0,0,0.95)] leading-[0.95]">
+                <h2 className="text-2xl sm:text-5xl md:text-7xl font-black tracking-tight text-white-force drop-shadow-[0_15px_40px_rgba(0,0,0,0.95)] leading-[1.05] sm:leading-[0.95]">
                   {activeStory.title}
                 </h2>
-                <p className="text-lg sm:text-2xl md:text-3xl text-cyan-300 font-light mt-2 sm:mt-4 drop-shadow-[0_8px_25px_rgba(0,0,0,0.95)] text-white-force">
+                <p className="text-sm sm:text-2xl md:text-3xl text-cyan-300 font-light mt-1.5 sm:mt-4 drop-shadow-[0_8px_25px_rgba(0,0,0,0.95)] text-white-force">
                   {activeStory.subtitle}
                 </p>
               </motion.div>

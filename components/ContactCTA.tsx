@@ -43,7 +43,7 @@ export default function ContactCTA() {
             <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
               <button
                 onClick={() => scrollTo("#booking")}
-                className="flex items-center justify-center gap-2 px-6 py-3.5 bg-cyan-400 hover:bg-cyan-300 text-black font-semibold rounded-full transition-all hover:shadow-[0_0_25px_rgba(34,211,238,0.4)] text-sm"
+                className="flex items-center justify-center gap-2 px-6 py-3.5 bg-cyan-400 hover:bg-cyan-300 text-black font-semibold rounded-full transition-all hover:shadow-[0_0_25px_rgba(34,211,238,0.4)] text-sm cursor-pointer"
               >
                 Book a Repair
                 <ArrowRight className="w-4 h-4" />
@@ -52,23 +52,16 @@ export default function ContactCTA() {
                 href={business.socialLinks.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-6 py-3.5 border border-emerald-500/40 hover:border-emerald-400 text-emerald-400 font-semibold rounded-full transition-all text-sm hover:bg-emerald-400/5"
+                className="flex items-center justify-center gap-2 px-6 py-3.5 bg-[#25D366]/15 border border-[#25D366]/40 hover:bg-[#25D366]/25 text-[#25D366] font-semibold rounded-full transition-all text-sm cursor-pointer shadow-[0_0_20px_rgba(37,211,102,0.15)]"
               >
                 <MessageCircle className="w-4 h-4" />
-                WhatsApp Us
-              </a>
-              <a
-                href={`tel:${business.phone}`}
-                className="flex items-center justify-center gap-2 px-6 py-3.5 border border-white/15 hover:border-white/30 text-white font-semibold rounded-full transition-all text-sm hover:bg-white/5"
-              >
-                <Phone className="w-4 h-4" />
-                Call Us
+                Chat on WhatsApp
               </a>
               <a
                 href={business.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-6 py-3.5 border border-white/15 hover:border-white/30 text-white font-semibold rounded-full transition-all text-sm hover:bg-white/5"
+                className="flex items-center justify-center gap-2 px-6 py-3.5 border border-white/15 hover:border-white/30 text-white font-semibold rounded-full transition-all text-sm hover:bg-white/5 cursor-pointer"
               >
                 <MapPin className="w-4 h-4" />
                 Get Directions
@@ -102,18 +95,21 @@ export default function ContactCTA() {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-cyan-400/8 flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-5 h-5 text-cyan-400" />
+                <div className="w-10 h-10 rounded-xl bg-[#25D366]/10 flex items-center justify-center flex-shrink-0">
+                  <MessageCircle className="w-5 h-5 text-[#25D366]" />
                 </div>
                 <div>
                   <p className="text-[#A1A1AA] text-xs uppercase tracking-wider mb-1">
-                    Phone
+                    WhatsApp Chat
                   </p>
                   <a
-                    href={`tel:${business.phone}`}
-                    className="text-white text-sm hover:text-cyan-400 transition-colors"
+                    href={business.socialLinks.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-white text-sm hover:text-[#25D366] transition-colors font-medium"
                   >
-                    {business.phone}
+                    <span>Message on WhatsApp</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#25D366]" />
                   </a>
                 </div>
               </div>

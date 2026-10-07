@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { X, PhoneCall, Sun, Moon } from "lucide-react";
+import { X, MessageCircle, Sun, Moon } from "lucide-react";
 import { business } from "@/data/business";
 import { useTheme } from "@/context/ThemeContext";
 import ZubairLogo from "./ZubairLogo";
@@ -98,11 +98,13 @@ export default function MobileMenu({
                 Book a Repair
               </button>
               <a
-                href={`tel:${business.phone}`}
-                className="flex items-center justify-center gap-2 w-full py-3 border border-white/15 hover:border-white/30 text-white rounded-xl transition-colors text-sm"
+                href={business.socialLinks.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 w-full py-3 bg-[#25D366]/15 border border-[#25D366]/40 hover:bg-[#25D366]/25 text-[#25D366] font-semibold rounded-xl transition-colors text-sm cursor-pointer shadow-[0_0_20px_rgba(37,211,102,0.15)]"
               >
-                <PhoneCall className="w-4 h-4" />
-                {business.phone}
+                <MessageCircle className="w-4 h-4" />
+                Chat on WhatsApp
               </a>
               <p className="text-[#A1A1AA] text-xs text-center">
                 {business.openingHours}
