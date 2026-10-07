@@ -174,36 +174,40 @@ export default function PhoneScrollExperience() {
 
       if (!img || !img.complete || img.naturalWidth === 0) return;
 
-      const cw = canvas.width;
-      const ch = canvas.height;
+      const dpr = typeof window !== "undefined" ? Math.min(window.devicePixelRatio || 1, 2) : 1;
+      const cw = canvas.clientWidth || (canvas.width / dpr);
+      const ch = canvas.clientHeight || (canvas.height / dpr);
       const iw = img.naturalWidth;
       const ih = img.naturalHeight;
 
+      // Reset transform and apply DPR scaling for crystal-clear render
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
       const isLight = theme === "light";
-      ctx.fillStyle = "#000000";
+      ctx.fillStyle = isLight ? "#f8fafc" : "#000000";
       ctx.fillRect(0, 0, cw, ch);
       ctx.save();
 
       // Continuous Slow & Smooth Ambient Floating Animation
       const isPortrait = ch > cw;
-      const floatY = Math.sin(time) * 8;
-      const floatX = Math.cos(time * 0.7) * 4;
+      const floatY = Math.sin(time) * (isPortrait ? 4 : 8);
+      const floatX = Math.cos(time * 0.7) * (isPortrait ? 2 : 4);
 
       // 3D Parallax Offsets from Cursor movement
-      const parallaxX = mouseX * 24 + floatX;
-      const parallaxY = mouseY * 16 + floatY;
+      const parallaxX = mouseX * (isPortrait ? 12 : 24) + floatX;
+      const parallaxY = mouseY * (isPortrait ? 8 : 16) + floatY;
 
       // Responsive Heroic Scaling & Centering Logic
       let scale: number;
       let centerY: number;
       if (isPortrait) {
-        // Mobile portrait: scale active phone subject (~720px) to occupy 94% of mobile width!
-        // and vertically fit within ~54% of height with perfect breathing room
-        scale = Math.min((cw * 0.94) / 720, (ch * 0.54) / ih);
-        centerY = ch * 0.48 + parallaxY;
+        // Mobile portrait: scale active phone subject to fit beautifully in the upper-mid screen
+        // Visible height between top badge (100px) and bottom buttons (ch - 90px)
+        scale = Math.min((cw * 0.94) / 540, ((ch - 180) * 0.92) / ih);
+        centerY = 90 + (ch - 180) * 0.50 + parallaxY;
       } else {
         // Desktop landscape:
-        scale = Math.min((cw * 0.94) / iw, (ch * 0.80) / ih);
+        scale = Math.min((cw * 0.94) / iw, (ch * 0.82) / ih);
         centerY = ch / 2 + parallaxY;
       }
 
@@ -243,8 +247,8 @@ export default function PhoneScrollExperience() {
       // Translate to phone center & apply subtle 3D tilt skew
       ctx.translate(centerX, centerY);
 
-      const tiltSkewX = mouseX * 0.038;
-      const tiltSkewY = mouseY * 0.026;
+      const tiltSkewX = mouseX * (isPortrait ? 0.02 : 0.038);
+      const tiltSkewY = mouseY * (isPortrait ? 0.015 : 0.026);
       ctx.transform(1, tiltSkewY, tiltSkewX, 1, 0, 0);
 
       // Render the 3D phone frame
@@ -252,7 +256,7 @@ export default function PhoneScrollExperience() {
 
       // Dynamic 3D Specular Glare Reflection that tracks cursor/touch
       const glareX = -dw / 2 + (mouseX * 0.45 + 0.5) * dw;
-      const glareY = -dh / 2 + (mouseY * 0.45 + 0.5) * dh;
+      const glareY = -dh / 2 + (mouseY * 0.45 + 0.5) * dw;
       const glare = ctx.createRadialGradient(
         glareX,
         glareY,
@@ -304,7 +308,6 @@ export default function PhoneScrollExperience() {
 
     const ctx = canvas.getContext("2d", { alpha: true });
     if (ctx) {
-      ctx.scale(dpr, dpr);
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
       ctxRef.current = ctx;
