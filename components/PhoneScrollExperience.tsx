@@ -201,10 +201,10 @@ export default function PhoneScrollExperience() {
       let scale: number;
       let centerY: number;
       if (isPortrait) {
-        // Mobile portrait: scale active phone subject to fit beautifully in the upper-mid screen
-        // Visible height between top badge (100px) and bottom buttons (ch - 90px)
-        scale = Math.min((cw * 0.94) / 540, ((ch - 180) * 0.92) / ih);
-        centerY = 90 + (ch - 180) * 0.50 + parallaxY;
+        // Mobile portrait: scale phone model so all exploded layers & shards fit 100% inside screen
+        // Leaves comfortable margins on left, right, top, and bottom
+        scale = Math.min((cw * 0.72) / 540, ((ch - 240) * 0.62) / ih);
+        centerY = 100 + (ch - 210) * 0.48 + parallaxY;
       } else {
         // Desktop landscape:
         scale = Math.min((cw * 0.94) / iw, (ch * 0.82) / ih);

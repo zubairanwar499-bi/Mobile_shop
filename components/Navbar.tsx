@@ -45,10 +45,10 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? "bg-[#050505]/80 backdrop-blur-xl border-b border-white/5"
-            : "bg-transparent"
+        className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${
+          theme === "light"
+            ? "bg-white/90 backdrop-blur-xl border-b border-slate-200/90 shadow-sm"
+            : "bg-[#050505]/90 backdrop-blur-xl border-b border-white/10 shadow-lg"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -59,8 +59,10 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
               className="flex items-center gap-2.5 group cursor-pointer"
               aria-label="Go to home"
             >
-              <ZubairLogo size={36} />
-              <span className="text-white font-black text-base lg:text-lg tracking-tight">
+              <ZubairLogo size={34} />
+              <span className={`font-black text-sm sm:text-base lg:text-lg tracking-tight truncate max-w-[150px] sm:max-w-none ${
+                theme === "light" ? "text-slate-900" : "text-white"
+              }`}>
                 Zubair <span className="text-cyan-400">Mobile Shop</span>
               </span>
             </button>
@@ -71,7 +73,11 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
                 <button
                   key={link.href}
                   onClick={() => scrollToSection(link.href)}
-                  className="text-[#A1A1AA] hover:text-white text-sm font-medium transition-colors duration-200 relative group cursor-pointer"
+                  className={`text-sm font-medium transition-colors duration-200 relative group cursor-pointer ${
+                    theme === "light"
+                      ? "text-slate-600 hover:text-slate-950"
+                      : "text-[#A1A1AA] hover:text-white"
+                  }`}
                 >
                   {link.label}
                   <span className="absolute -bottom-1 left-0 w-0 h-px bg-cyan-400 group-hover:w-full transition-all duration-300" />
@@ -97,7 +103,11 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
 
               <button
                 onClick={onSearchOpen}
-                className="p-2 text-[#A1A1AA] hover:text-white transition-colors rounded-lg hover:bg-white/5"
+                className={`p-2 transition-colors rounded-lg cursor-pointer ${
+                  theme === "light"
+                    ? "text-slate-600 hover:text-slate-950 hover:bg-slate-100"
+                    : "text-[#A1A1AA] hover:text-white hover:bg-white/5"
+                }`}
                 aria-label="Search products"
               >
                 <Search className="w-5 h-5" />
@@ -105,7 +115,11 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
 
               <button
                 onClick={toggleCart}
-                className="relative p-2 text-[#A1A1AA] hover:text-white transition-colors rounded-lg hover:bg-white/5"
+                className={`relative p-2 transition-colors rounded-lg cursor-pointer ${
+                  theme === "light"
+                    ? "text-slate-600 hover:text-slate-950 hover:bg-slate-100"
+                    : "text-[#A1A1AA] hover:text-white hover:bg-white/5"
+                }`}
                 aria-label={`Cart with ${itemCount} items`}
               >
                 <ShoppingCart className="w-5 h-5" />
@@ -122,14 +136,18 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
 
               <button
                 onClick={() => scrollToSection("#booking")}
-                className="hidden sm:flex items-center gap-1.5 px-4 py-2 bg-cyan-400 hover:bg-cyan-300 text-black text-sm font-semibold rounded-full transition-all duration-200 hover:shadow-[0_0_20px_rgba(34,211,238,0.4)]"
+                className="hidden sm:flex items-center gap-1.5 px-4 py-2 bg-cyan-400 hover:bg-cyan-300 text-black text-sm font-semibold rounded-full transition-all duration-200 hover:shadow-[0_0_20px_rgba(34,211,238,0.4)] cursor-pointer"
               >
                 Book Repair
               </button>
 
               <button
                 onClick={() => setMobileMenuOpen(true)}
-                className="md:hidden p-2 text-[#A1A1AA] hover:text-white transition-colors rounded-lg hover:bg-white/5 cursor-pointer"
+                className={`md:hidden p-2 transition-colors rounded-lg cursor-pointer ${
+                  theme === "light"
+                    ? "text-slate-700 hover:text-slate-950 hover:bg-slate-100"
+                    : "text-[#A1A1AA] hover:text-white hover:bg-white/5"
+                }`}
                 aria-label="Open menu"
               >
                 <Menu className="w-5 h-5" />
